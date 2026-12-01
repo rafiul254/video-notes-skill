@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-"""Validate the repo: skill structure, SKILL.md frontmatter and markers,
-eval JSON, script syntax, READMEs. Exits non-zero with a clear message on
-the first problem found. Stdlib only, so CI needs no dependencies."""
 import ast
 import json
 import re
@@ -16,8 +12,6 @@ def die(msg):
     print(f"validate: FAIL — {msg}")
     sys.exit(1)
 
-
-# 1. required files
 required = [
     "video-notes/SKILL.md",
     "video-notes/scripts/fetch_transcript.py",
@@ -26,7 +20,6 @@ required = [
     "video-notes/references/troubleshooting.md",
     "video-notes/evals/evals.json",
     "README.md",
-    "README.bn.md",
     "LICENSE",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
@@ -38,7 +31,6 @@ for rel in required:
 
 skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
 
-# 2. frontmatter
 fm = skill.split("---")[1]
 if not re.search(r"^name: video-notes$", fm, re.M):
     die("frontmatter: name must be video-notes")
@@ -50,7 +42,6 @@ if len(m.group(1)) > 1024:
 if "license: MIT" not in fm:
     die("frontmatter: missing license: MIT")
 
-# 3. markers — every input route, environment and documented behavior
 markers = [
     # inputs + environments
     "Inputs — accept any of these", "any site yt-dlp supports",
@@ -68,14 +59,13 @@ for marker in markers:
     if marker not in skill:
         die(f"SKILL.md missing marker: {marker!r}")
 
-# 4. evals
+
 evals = json.loads((SKILL / "evals" / "evals.json").read_text(encoding="utf-8"))
 if evals.get("skill_name") != "video-notes":
     die("evals: skill_name must be video-notes")
 if len(evals.get("evals", [])) < 6:
     die("evals: expected at least 6 cases")
 
-# 5. scripts parse and keep their entry points
 entry_points = {
     "fetch_transcript.py": ["clean_transcript_file", "parse_youtube_copy",
                              "parse_any_transcript", "yt_url", "whisper_asr",
@@ -93,8 +83,8 @@ for name, symbols in entry_points.items():
         if sym not in code:
             die(f"{name}: missing expected symbol: {sym}")
 
-# 6. READMEs mention install + connector
-for read_me in ["README.md", "README.bn.md"]:
+
+for read_me in ["README.md"]:
     txt = (ROOT / read_me).read_text(encoding="utf-8")
     for needle in ["transcriptfetch.com/mcp", "Request headers",
                     "Authorization", "tf_live_"]:

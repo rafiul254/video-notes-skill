@@ -8,11 +8,8 @@
   <img src="https://img.shields.io/badge/agent-skill-7c6cf0.svg" alt="Agent skill">
   <img src="https://img.shields.io/badge/works%20on-claude.ai%20free-ff7f50.svg" alt="Works on the claude.ai free plan">
   <img src="https://img.shields.io/badge/notes%20language-any-2ea44f.svg" alt="Notes in any language">
-  <a href="https://github.com/rafiul254/video-notes-skill/actions/workflows/ci.yml"><img src="https://github.com/rafiul254/video-notes-skill/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-</p>
-
-<p align="center">
-  <b>English</b> · <a href="README.bn.md">বাংলা</a>
+  <img src="https://img.shields.io/badge/version-1.0.0-0f766e.svg" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="Pull requests welcome">
 </p>
 
 <p align="center">
