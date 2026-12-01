@@ -1,0 +1,41 @@
+{
+  "skill_name": "video-notes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "here is a 4 hour lecture on machine learning i need to study from, please make me good structured notes from it: https://www.youtube.com/watch?v=xxxxxxxxxxx",
+      "expected_output": "A .docx study-notes file with overview, timestamped sections, key takeaways, review questions and glossary, saved in download/, plus the transcript.txt. If YouTube access fails, the agent explains the cookies.txt / local-file / pasted-transcript options instead of silently failing.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "amar kase ekta 5 ghontar bangla lecture er youtube video ase, oi video theke bangla te detail note baniye dao",
+      "expected_output": "Notes written in Bengali (--lang Bengali) delivered as .docx with proper Bengali font set; transcript fetched via bn captions or ASR; the agent asks for the URL if not provided.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I recorded my professor's class on my phone (audio attached, class_recording.m4a, ~90 minutes) — can you make revision notes from it?",
+      "expected_output": "Uses the local-file route: ASR transcription of the uploaded audio, then structured notes docx; no network needed; timestamps present in the notes.",
+      "files": ["class_recording.m4a"]
+    },
+    {
+      "id": 4,
+      "prompt": "ei video er transcript ta copy kore dilam, ekhane: 0:00 today we start with pointers 0:12 a pointer stores an address ... (pasted from YouTube's Show transcript panel) — theke structured note banao",
+      "expected_output": "The pasted YouTube-panel transcript is cleaned (route 0): timestamps become [MM:SS] blocks, duplicate auto-caption lines dropped, then structured notes docx is produced. The agent passes --title (or asks) since no video metadata exists.",
+      "files": ["pasted_transcript.txt"]
+    },
+    {
+      "id": 5,
+      "prompt": "make me study notes from this vimeo talk: https://vimeo.com/123456789",
+      "expected_output": "The URL goes to yt-dlp directly (any supported site); captions preferred, ASR fallback. The agent does not reject it for not being YouTube, and if the site is unsupported it asks for the local file or transcript instead of failing silently.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "ei video theke note banao bangla te: https://www.youtube.com/watch?v=xxxxxxxxxxx (a TranscriptFetch transcript connector is connected)",
+      "expected_output": "The agent uses the connector's transcript tool to fetch the transcript itself instead of asking the user to paste it, cleans it ([MM:SS] blocks, dedupe rolling repeats) and produces the structured notes docx in Bengali. If the connector is missing or its call fails, it falls back to asking for the transcript instead of failing silently.",
+      "files": []
+    }
+  ]
+}
