@@ -241,7 +241,7 @@ Built on [yt-dlp](https://github.com/yt-dlp/yt-dlp), [OpenAI Whisper](https://gi
     <td>
       <b>Rafiul Islam</b><br>
       B.Sc. student in IoT &amp; Robotics Engineering, University of Frontier Technology, Bangladesh.<br>
-      IoT Intern at Decodelabs. Previously an ML intern at SYNTECXHUB and a participant in the BYSDO Ignite Internship Program (Batch-04).<br>
+      Student Researcher at ELITE Research Lab. Previously an ML intern at FlyRank AI & SYNTECXHUB and a participant in the BYSDO Ignite Internship Program (Batch-04).<br>
       Active in the university AI Community and Robotics Club. Creator of the <b>PinToCloud</b> YouTube channel, which publishes IoT and AI project tutorials.
     </td>
   </tr>
